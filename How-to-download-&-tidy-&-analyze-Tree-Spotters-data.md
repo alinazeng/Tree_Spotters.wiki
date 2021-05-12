@@ -10,7 +10,8 @@ Stay tuned mates~!
       # tidying up the data so you can perform some simple analysis as you wish
 
 ## Note
-This Wiki page has the exact same contents as the R script named guidance_on_downloading_analyzing_TreeSpotter_data.R (also found in this repository).
+This Wiki page has the exact same contents as the R script named guidance_on_downloading_analyzing_TreeSpotter_data.R (found in this repository at https://github.com/alinazeng/Tree_Spotters/blob/main/guidance_on_downloading_analyzing_TreeSpotter_data.R).
+
 If you prefer opening up the script and work on R studio, feel free to utilize that.
 
 
