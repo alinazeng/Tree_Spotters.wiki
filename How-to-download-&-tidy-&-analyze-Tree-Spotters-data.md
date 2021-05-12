@@ -47,10 +47,10 @@ If you prefer opening up the script and work on R studio, feel free to utilize t
 * library(tidyr)
 * library(lubridate)
 
-## Set Working Directory 
+### Set Working Directory 
 setwd("C:/Users/your_name/Documents/a_folder_of_your_choice")
 
-## Import TreeSpotters data and clean :)
+### Import TreeSpotters data and clean :)
 d<-read.csv("individual_phenometrics_data.csv", header=TRUE)
 > importing the csv file and calling it "d" for simplicity
 
@@ -120,9 +120,9 @@ d<-read.csv("individual_phenometrics_data.csv", header=TRUE)
 ### renaming some of the columns 
 `phenos$fruits <- phenos$Fruits`
 
-`phenos$col.leaves<-phenos$`Colored leaves``
+`phenos$col.leaves<-phenos$Colored leaves`
 
-`phenos$leafdrop<-phenos$`leaf drop``
+`phenos$leafdrop<-phenos$leaf drop`
 
 ### further subsetting
 `phenos <- subset(phenos, `
