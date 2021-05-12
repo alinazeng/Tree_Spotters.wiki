@@ -20,6 +20,8 @@ If you prefer opening up the script and work on R studio, feel free to utilize t
 * > January, 2019 -- cchamberlain(at)g.harvard.edu
 * Alina reformatted and annotated the script to facilitate your understanding
 * > May, 2021 -- alina.zeng(at)ubc.ca
+***
+
 
 
 # Instructions on downloading data 
