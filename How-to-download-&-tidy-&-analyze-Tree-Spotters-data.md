@@ -5,9 +5,14 @@ Stay tuned mates~!
 
 
 # Hello Tree Spotters & fellow enthusiasts!
-### This script was created to provide you with some guidance on 
+### This Wiki page was created to provide you with some guidance on 
       # downloading Tree Spotter
       # tidying up the data so you can perform some simple analysis as you wish
+
+## Note
+This Wiki page has the exact same contents as the R script named guidance_on_downloading_analyzing_TreeSpotter_data.R (also found in this repository).
+If you prefer opening up the script and work on R studio, feel free to utilize that.
+
 
 ### Contacts 
 * Codes in this script were written by Catherine Chamberlain
@@ -36,7 +41,7 @@ Stay tuned mates~!
 * rm(list=ls()) 
 * options(stringsAsFactors = FALSE)
 
-## Libraries needed for formatting and tidying data 
+### Libraries needed for formatting and tidying data 
 * library(dplyr)
 * library(tidyr)
 * library(lubridate)
