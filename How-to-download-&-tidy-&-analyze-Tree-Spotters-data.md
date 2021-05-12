@@ -49,14 +49,14 @@ If you prefer opening up the script and work on R studio, feel free to utilize t
 * library(tidyr)
 * library(lubridate)
 
-### Set Working Directory 
+### Set working directory 
 setwd("C:/Users/your_name/Documents/a_folder_of_your_choice")
 
 ### Import TreeSpotters data and clean :)
 d<-read.csv("individual_phenometrics_data.csv", header=TRUE)
 > importing the csv file and calling it "d" for simplicity
 
-### let us tidy up citizen science data
+### Let us tidy up citizen science data
 
 `d <- d[(d$Multiple_FirstY>=1 | d$Multiple_Observers>0),] `
 > > This selects data where multiple people observed the same phenophase
@@ -68,7 +68,7 @@ d<-read.csv("individual_phenometrics_data.csv", header=TRUE)
 > > This limits to data where a no is followed by a yes, so that it is a new observation/new phenophase but has been detected within a fair timeframe
 
 
-### you can view d to make sure nothing weird is going on
+### You can view d to make sure nothing weird is going on
     view(d)
     str(d)
     dim(d)
@@ -109,24 +109,24 @@ d<-read.csv("individual_phenometrics_data.csv", header=TRUE)
 
 ## Now start building a small data frame with phenophase info 
 
-### subsetting phenos data frame
+### Subset phenos data frame
 `colstokeep<-c("genus", "species", "id","year", "phase","lat", "long", "elev", "doy")`
 
 `phenos<-subset(doy_pheno, select=colstokeep)`
 
 `phenos<-phenos[!duplicated(phenos),]`
 
-### making the table wide based on phases using the spread function 
+### Make the table wide based on phases using the spread function 
 `phenos<-phenos%>%tidyr::spread(phase, doy)`
 
-### renaming some of the columns 
+### Rename some of the columns 
 `phenos$fruits <- phenos$Fruits`
 
 `phenos$col.leaves<-phenos$Colored leaves`
 
 `phenos$leafdrop<-phenos$leaf drop`
 
-### further subsetting
+### Further subsetting
 `phenos <- subset(phenos, `
                  `select=c("genus", "species", "id", "year", "lat", "long", `
                           `"elev", "budburst", "flowers", "fruits", "leafout", `
