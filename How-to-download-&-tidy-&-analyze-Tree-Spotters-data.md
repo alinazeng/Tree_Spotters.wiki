@@ -6,13 +6,13 @@ Stay tuned mates~!
 
 # Hello Tree Spotters & fellow enthusiasts!
 ### This Wiki page was created to provide you with some guidance on 
-      # downloading Tree Spotter
+      # downloading Tree Spotter data
       # tidying up the data so you can perform some simple analysis as you wish
 
 ## Note
-This Wiki page has the exact same contents as the R script named guidance_on_downloading_analyzing_TreeSpotter_data.R (found in this repository at https://github.com/alinazeng/Tree_Spotters/blob/main/guidance_on_downloading_analyzing_TreeSpotter_data.R).
+This Wiki page has the exact same contents as the R script named Script_to_download_and_analyze_TreeSpotter_data.R (found in the "analyses" folder in this repository).
 
-If you prefer opening up the script and work on R studio, feel free to utilize that.
+If you prefer opening up the script and working on R studio, feel free to utilize that.
 
 
 ### Contacts 
@@ -50,11 +50,14 @@ If you prefer opening up the script and work on R studio, feel free to utilize t
 * library(lubridate)
 
 ### Set working directory 
-setwd("C:/Users/your_name/Documents/a_folder_of_your_choice")
+setwd("C:/Users/your_name/Documents/git/Tree_Spotters")
 
-### Import TreeSpotters data and clean :)
-d<-read.csv("individual_phenometrics_data.csv", header=TRUE)
-> importing the csv file and calling it "d" for simplicity
+# Import Tree Spotters data and clean :) ----
+# Note that you can find a csv file of individual_phenometrics data across 
+# Year 2016-2021 in this repository: Tree_Spotters/input/individual_phenometrics
+# You can view the description of column names here: Tree_Spotters/input/individual_phenometrics_datafield_descriptions.xlsx
+d <- read.csv("input/individual_phenometrics_data.csv", header = TRUE)
+# importing the csv file and calling it "d" for simplicity
 
 ### Let us tidy up citizen science data
 
