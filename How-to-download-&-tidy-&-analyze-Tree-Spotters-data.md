@@ -55,7 +55,9 @@ setwd("C:/Users/your_name/Documents/git/Tree_Spotters")
 ### Import Tree Spotters data and clean :) ----
 * Note that you can find a csv file of individual_phenometrics data across Year 2016-2021 in this repository: Tree_Spotters/input/individual_phenometrics
 * You can view the description of column names here: Tree_Spotters/input/individual_phenometrics_datafield_descriptions.xlsx
+
 `d <- read.csv("input/individual_phenometrics_data.csv", header = TRUE)`
+
 importing the csv file and calling it "d" for simplicity
 
 ### Let us tidy up citizen science data
