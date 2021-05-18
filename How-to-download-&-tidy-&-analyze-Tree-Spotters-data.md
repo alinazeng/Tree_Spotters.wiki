@@ -58,7 +58,7 @@ setwd("C:/Users/your_name/Documents/git/Tree_Spotters")
 
 `d <- read.csv("input/individual_phenometrics_data.csv", header = TRUE)`
 
-importing the csv file and calling it "d" for simplicity
+> > importing the csv file and calling it "d" for simplicity
 
 ### Let us tidy up citizen science data
 
