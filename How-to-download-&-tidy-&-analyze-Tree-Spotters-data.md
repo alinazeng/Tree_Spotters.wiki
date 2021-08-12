@@ -1,8 +1,5 @@
 Welcome to the Tree_Spotters Wiki!
 
-Alina is still gathering contents and will update this page asap.
-Stay tuned mates~!
-
 
 # Hello Tree Spotters & fellow enthusiasts!
 ### This Wiki page was created to provide you with some guidance on 
@@ -10,16 +7,14 @@ Stay tuned mates~!
       # tidying up the data so you can perform some simple analysis as you wish
 
 ## Note
-This Wiki page has the exact same contents as the R script named Script_to_download_and_analyze_TreeSpotter_data.R (found in the "analyses" folder in this repository).
+This Wiki page has the exact same contents as the R script named Script_to_download_and_analyze_TreeSpotter_data.R (https://github.com/alinazeng/Tree_Spotters/blob/main/analyses/how_to_download_TreeSpotter_data.R).
 
 If you prefer opening up the script and working on R studio, feel free to utilize that.
 
 
 ### Contacts 
-* Codes in this script were written by Catherine Chamberlain
-* > January, 2019 -- cchamberlain(at)g.harvard.edu
-* Alina reformatted and annotated the script to facilitate your understanding
-* > May, 2021 -- alina.zeng(at)ubc.ca
+* Codes in this script were written by Alina Zeng
+* > alinazengziyun(at)yahoo.com
 ***
 
 
@@ -53,88 +48,89 @@ If you prefer opening up the script and working on R studio, feel free to utiliz
 setwd("C:/Users/your_name/Documents/git/Tree_Spotters")
 
 ### Import Tree Spotters data and clean :) ----
-* Note that you can find a csv file of individual_phenometrics data across Year 2016-2021 in this repository: Tree_Spotters/input/individual_phenometrics
+* Note that you can find a csv file of individual_phenometrics data across Year 2016-2021 in this repository: Tree_Spotters/input/individual_phenometrics_data_all_columns.csv  (https://github.com/alinazeng/Tree_Spotters/blob/main/input/individual_phenometrics_data_all_columns.csv)
 * You can view the description of column names here: Tree_Spotters/input/individual_phenometrics_datafield_descriptions.xlsx
 
-`d <- read.csv("input/individual_phenometrics_data.csv", header = TRUE)`
+`raw <- read.csv("input/status_intensity_observation_data_all_columns.csv", header = TRUE)`
+> > importing the csv file and calling it "raw" for simplicity
 
-> > importing the csv file and calling it "d" for simplicity
+
+### select only columns we need
+        subraw<-subset(raw, select= c( "Observation_ID",  "ObservedBy_Person_ID",  "Observation_Date" ,
+
+                                     "Site_Name", "Genus","Species" , "Common_Name"  , "Individual_ID", 
+
+                                     "Phenophase_Description" ,   "Day_of_Year" , "Phenophase_Status", "year"))	
+
+### rename to make column names more digestable
+      subraw <- rename(subraw,observation_id = Observation_ID,treespotter_id = ObservedBy_Person_ID,
+
+                 observation_date = Observation_Date, route = Site_Name, genus = Genus, 
+
+                 species = Species,common_name = Common_Name,tree_id = Individual_ID, 
+
+                 phase = Phenophase_Description,   
+
+                 doy = Day_of_Year, status = Phenophase_Status)
+
+       subraw$phase<-ifelse(subraw$phase=="Breaking leaf buds", "budburst", subraw$phase)   # this modifies the phenophase descriptions
+       subraw$phase<-ifelse(subraw$phase=="Leaves", "leafout", subraw$phase)
+       subraw$phase<-ifelse(subraw$phase=="Flowers or flower buds", "flowers", subraw$phase)
+       subraw$phase<-ifelse(subraw$phase=="Falling leaves", "leaf drop", subraw$phase)
 
 ### Let us tidy up citizen science data
+> note: everyting in this script suggests what you can do, not necessarily what you have to do; please feel free to use commands that are applicable to your interest
 
-`d <- d[(d$Multiple_FirstY>=1 | d$Multiple_Observers>0),] `
-> > This selects data where multiple people observed the same phenophase
-
-`d <- d[(d$NumYs_in_Series>=3),]`
-> > This selects data where the same phenophase was seen 3 times in a row
-
-`d <- d[(d$NumDays_Since_Prior_No>=0 & d$NumDays_Since_Prior_No<=14),]`
-> > This limits to data where a no is followed by a yes, so that it is a new observation/new phenophase but has been detected within a fair timeframe
+> the logic behind my cleaning method here is to accept all observations that either have multiple observers or happen within a 5-day frame of other closeby observations
 
 
-### You can view d to make sure nothing weird is going on
-    view(d)
-    str(d)
-    dim(d)
-    summary(d) # a few ways to get ahold of the attributes and characteristics 
+      subraw <- subset(subraw,subraw$status != "-1" & subraw$status != "0") # we are interested in the "yes" observations 
+> (refer to document page X for what yes and no obserbations are)
 
 
-### Let us rename the columns to make them more digestible 
-> note that we are now calling the new XXXX "bb"
 
-`bb <- rename(d, lat=Latitude,long=Longitude,elev=Elevation_in_Meters, `
-             `year=First_Yes_Year, month=First_Yes_Month, `
-             `day=First_Yes_Day, doy=First_Yes_DOY, `
-             `numYs=Multiple_Observers, phase=Phenophase_Description, `
-             `id=Individual_ID, genus=Genus, species=Species)`
+> order doy based on year, phase, tree_id
 
-### subset and adjust the names of the phases
-`bb.pheno<-dplyr::select(bb, genus, species, Common_Name, phase, lat, long, elev, `
-`year, doy, numYs, id)`
-> if bb.pheno$phase=="Breaking leaf buds", change it to "budburst", otherwise keep it as it is
-> the same goes for the codes below
+     subraw <- subraw   %>% 
+       group_by(year, phase, tree_id) %>%
+       arrange(-doy, .by_group = TRUE)      # descending
 
-`bb.pheno$phase<-ifelse(bb.pheno$phase=="Breaking leaf buds", "budburst", bb.pheno$phase)`
-`bb.pheno$phase<-ifelse(bb.pheno$phase=="Leaves", "leafout", bb.pheno$phase)`
-`bb.pheno$phase<-ifelse(bb.pheno$phase=="Flowers or flower buds", "flowers", bb.pheno$phase)`
-`bb.pheno$phase<-ifelse(bb.pheno$phase=="Falling leaves", "leaf drop", bb.pheno$phase)`
+> calculate the day difference
 
-  
-### Now we can work on finding day of budburst, etc.
-`bb.pheno<-filter(bb.pheno, numYs>0) # number of observers greater than zero`
-
-### Below, we group each individual by phenophase and year to find the first observation of budburst using the slice function 
-`doy_pheno<-bb.pheno%>% `
-  `group_by(id, phase, year) %>%   `
-  `slice(which.min(doy))`
-
-`doy_pheno<-doy_pheno[!duplicated(doy_pheno),]`
-> group by id, phase, year so that the first Yes will be recorded by individuals according to phases and years
-
-## Now start building a small data frame with phenophase info 
-
-### Subset phenos data frame
-`colstokeep<-c("genus", "species", "id","year", "phase","lat", "long", "elev", "doy")`
-
-`phenos<-subset(doy_pheno, select=colstokeep)`
-
-`phenos<-phenos[!duplicated(phenos),]`
-
-### Make the table wide based on phases using the spread function 
-`phenos<-phenos%>%tidyr::spread(phase, doy)`
-
-### Rename some of the columns 
-`phenos$fruits <- phenos$Fruits`
-
-`phenos$col.leaves<-phenos$Colored leaves`
-
-`phenos$leafdrop<-phenos$leaf drop`
-
-### Further subsetting
-`phenos <- subset(phenos, `
-                 `select=c("genus", "species", "id", "year", "lat", "long", `
-                          `"elev", "budburst", "flowers", "fruits", "leafout", `
-                          `"col.leaves", "leafdrop"))`
+      subraw <- subraw  %>% group_by(year, phase, tree_id)%>%
+         mutate(difference_reverse = lag(doy,default=first(doy))-doy)
 
 
-### need to update (line 111)
+> reverse the ordering and calculate the difference again
+
+     subraw <- subraw   %>% 
+       group_by(year, phase, tree_id) %>%
+       arrange(doy, .by_group = TRUE)    # ascending
+
+     subraw <- subraw  %>% group_by(year, phase, tree_id)%>%
+       mutate(difference = doy - lag(doy,default=first(doy)))
+
+> add number of observations
+
+     subraw <- subraw  %>% group_by(year, phase, tree_id, doy) %>% 
+       mutate(obs_num = sum(status))          
+
+> filter out extremes
+
+     clean <- filter(subraw,difference < 5 |obs_num > 1)  
+     clean <- clean[!(clean$difference == 0 & clean$difference_reverse >5 & clean$obs_num==1),]   # this gets rid of first doys observed by a single observer that are too far from the rest of observations 
+
+> quickly calcultate max and min and range
+
+     summ_clean <- clean %>% group_by(common_name,year, phase, tree_id) %>% 
+       summarise(doy_mean=mean(doy), doy_median = median(doy),obs_number=length(doy),first_doy = min(doy),
+                 last_doy = max(doy), maximn_range = max(doy)-min(doy), interquartile_range = IQR(doy))
+						
+### you can view d to make sure nothing weird is going on ----
+`view(subraw)`
+
+`str(subraw)`
+
+`dim(subraw)`
+
+`summary(subraw)` # a few ways to get ahold of the attributes and characteristics 
